@@ -43,9 +43,14 @@ assistant needs it.
 | Photos                                         | `frontend/public/images/` (see its README) |
 | Colors, type, spacing                          | `frontend/src/styles/theme.css`            |
 | Résumé PDF                                     | `frontend/public/resume.pdf`               |
+| Where the contact form sends                   | `CONTACT_TO` env var, defaults to my email |
 
 Photos are optional — any missing file renders as a labelled placeholder frame,
 so the layout is never broken while you gather them.
+
+The contact form needs `RESEND_API_KEY` to actually send email; see
+[DEPLOYMENT.md](./DEPLOYMENT.md). Without it the form falls back to a pre-filled
+`mailto:` link, so a note is never silently dropped.
 
 ## Structure
 

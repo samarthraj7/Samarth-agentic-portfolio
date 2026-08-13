@@ -1,5 +1,6 @@
-import { Meta, Reveal, RevealWords } from '../components/editorial';
+import { Meta, Reveal } from '../components/editorial';
 import { LINKS, PROFILE, STATS } from '../data/profile';
+import signature from '../assets/signature-full.svg?raw';
 
 export default function Hero({ onAskAssistant }) {
   return (
@@ -11,9 +12,22 @@ export default function Hero({ onAskAssistant }) {
         </Meta>
       </Reveal>
 
-      <RevealWords text={PROFILE.tagline} size="hero" delay={140} />
+      <h1 className="hero-name">
+        <span className="sr-only">{PROFILE.name}</span>
+        {/* Inlined so it inherits the text colour and needs no second request.
+            The wrapper is what the writing animation is applied to. */}
+        <span
+          className="hero-sig"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: signature }}
+        />
+      </h1>
 
-      <Reveal delay={520}>
+      <Reveal delay={420}>
+        <p className="t-title hero-tagline">{PROFILE.tagline}</p>
+      </Reveal>
+
+      <Reveal delay={560}>
         <p className="t-lead hero-lead">{PROFILE.intro}</p>
       </Reveal>
 

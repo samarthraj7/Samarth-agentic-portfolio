@@ -10,7 +10,9 @@ export const PROFILE = {
   initials: 'SR',
   role: 'Agentic AI & Robotics Perception',
   location: 'Los Angeles, CA',
-  status: 'Open to Summer 2026 internships & new grad roles',
+  /* Non-breaking hyphens (\u2011): on a phone this line wraps, and a break in
+     the middle of "Full-time" reads badly. */
+  status: 'Open to 6\u2011month Spring 2027 co\u2011ops · Full\u2011time from June 2027',
   tagline: 'I build agentic AI that ships to real people.',
   intro:
     'Founder of Priora and MS Computer Science (AI) at USC, working on agentic systems, robot perception and GPU-accelerated inference. Before that I spent a year and a half at British Telecom taking generative AI from notebook to production — 27,000 people use what I built. Three published papers, and I play cricket for USC.',
@@ -21,6 +23,7 @@ export const LINKS = {
   phone: '+1 (213) 868-0656',
   linkedin: 'https://www.linkedin.com/in/samarth-rajendra',
   github: 'https://github.com/samarthraj7',
+  instagram: 'https://www.instagram.com/samarth_raj7',
   resume: '/resume.pdf',
 };
 
@@ -257,35 +260,35 @@ export const SKILLS = [
 export const LIFE = {
   intro:
     'I am not only the résumé. I grew up around farming, which is why the agriculture research is personal rather than academic. I open the bowling for USC, I am in the gym most mornings, and I will drive across LA for a café I have not tried yet.',
-  /* Two wides fill the first row of the 6-column grid, three standard cards
-     fill the second. Changing the mix means re-checking that arithmetic. */
+  /* The gallery is a 6-column grid: a standard card takes 2 columns, `wide`
+     takes 3. Two wides fill the first row, three standard cards the second. */
   cards: [
     {
       src: '/images/cricket.jpg',
       caption: 'USC cricket',
-      note: 'Representing the university team. The reason half my research is about cricket.',
+      note: 'Opening the bowling for the university team. The reason half my research is about cricket.',
       span: 'wide',
     },
     {
-      src: '/images/build.jpg',
-      caption: 'Vibe coding',
-      note: 'Nights and weekends spent building things like this site.',
+      src: '/images/usc.jpg',
+      caption: 'USC',
+      note: 'Los Angeles since 2025, for the MS in AI. One more year of it.',
       span: 'wide',
     },
     {
       src: '/images/travel.jpg',
-      caption: 'Travelling',
+      caption: 'The Golden Gate',
       note: 'New cities, new cafés, one long list of places still to go.',
     },
     {
-      src: '/images/gym.jpg',
-      caption: 'Gym, badminton, soccer, tennis',
-      note: 'Whatever is on that evening — I am usually in.',
+      src: '/images/sequoia.jpg',
+      caption: 'General Sherman',
+      note: 'Sequoia National Park. Worth every hour of the drive up.',
     },
     {
-      src: '/images/farm.jpg',
-      caption: 'Where it started',
-      note: 'A farming background that turned into satellite imagery and yield models.',
+      src: '/images/bigsur.jpg',
+      caption: 'Big Sur',
+      note: 'Highway 1, with no particular plan and no hurry.',
     },
   ],
 };

@@ -98,6 +98,64 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// ── CONTACT FORM ──────────────────────────────────────────────────────────
+// Mirrors api/contact.js so the form behaves the same in local development.
+app.post('/api/contact', async (req, res) => {
+  const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+  // Bots fill in every field they find, including the one hidden from people.
+  if (clean(req.body.website, 200)) return res.json({ ok: true });
+
+  const name = clean(req.body.name, 120);
+  const email = clean(req.body.email, 200);
+  const context = clean(req.body.context, 200);
+  const message = clean(req.body.message, 4000);
+
+  if (!name || !email || !message) {
+    return res.status(400).json({ error: 'invalid', message: 'Name, email and a message are required.' });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return res.status(400).json({ error: 'invalid', message: 'That email address does not look right.' });
+  }
+
+  const key = process.env.RESEND_API_KEY;
+  if (!key) {
+    console.log(`📬 Contact form (not sent — no RESEND_API_KEY):\n   ${name} <${email}>\n   ${context}\n   ${message}`);
+    return res.status(503).json({
+      error: 'not_configured',
+      message: 'Email delivery is not set up on this deployment yet.',
+    });
+  }
+
+  try {
+    const text = [`From: ${name} <${email}>`, context ? `About: ${context}` : null, '', message]
+      .filter((l) => l !== null)
+      .join('\n');
+
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM || 'Portfolio <onboarding@resend.dev>',
+        to: [process.env.CONTACT_TO || 'samarth.rajendra@usc.edu'],
+        reply_to: email,
+        subject: `Portfolio note from ${name}${context ? ` — ${context}` : ''}`,
+        text,
+      }),
+    });
+
+    if (!response.ok) {
+      console.error('Resend rejected the send:', response.status, await response.text());
+      return res.status(502).json({ error: 'send_failed', message: 'The email service refused that.' });
+    }
+
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('Contact send failed:', err);
+    res.status(502).json({ error: 'send_failed', message: 'Could not reach the email service.' });
+  }
+});
+
 // ── CHAT ENDPOINT ─────────────────────────────────────────────────────────
 app.post('/api/chat', async (req, res) => {
   const { messages, systemPrompt } = req.body;

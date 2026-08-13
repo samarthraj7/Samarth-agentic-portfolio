@@ -125,6 +125,23 @@ ALLOWED_ORIGIN      = https://samarthraj.com
 
 **Priority:** If you set both keys, OpenAI takes priority. For most users, Groq is perfect.
 
+**To make the contact form email you** (optional — see below):
+```
+RESEND_API_KEY      = re_your_resend_key_here
+RESEND_FROM         = Portfolio <hello@yourdomain.com>   # optional
+CONTACT_TO          = samarth.rajendra@usc.edu           # optional, this is the default
+```
+
+Sign up free at [resend.com](https://resend.com), create an API key, and paste it
+in. Without a verified domain you can leave `RESEND_FROM` unset — Resend's
+`onboarding@resend.dev` sender works, but only delivers to the email on your
+Resend account, so set `CONTACT_TO` to that address until your domain is verified.
+
+Until `RESEND_API_KEY` exists, the form still works: it reports that delivery is
+not configured and offers the visitor a pre-filled email link instead, so no
+message is lost. Every submission sets `reply_to` to the sender's address, so
+replying from your inbox goes straight back to them.
+
 ### Step 5 — Redeploy
 ```bash
 vercel --prod

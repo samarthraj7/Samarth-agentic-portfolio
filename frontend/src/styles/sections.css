@@ -74,10 +74,57 @@
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--ember) 18%, transparent);
 }
 
+/* The name is the handwritten signature rather than set type: an inline SVG
+   whose single path is filled with `currentColor`, so it takes the navy of the
+   light theme and the cream of the dark one from the same file, on a fully
+   transparent ground. The <h1> keeps the name as real text for crawlers and
+   screen readers. */
+.hero-name {
+  margin: 0;
+  color: var(--ink);
+}
+
+.hero-sig {
+  display: block;
+  width: min(100%, 620px);
+  animation: write var(--motion-write) linear 240ms both;
+}
+
+.hero-sig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Drawn on by sweeping the clip edge across it. The edge is slanted to match the
+   pitch of the hand, so it reads as a pen moving rather than a wipe. */
+@keyframes write {
+  from {
+    clip-path: polygon(0 0, 0 0, -13% 100%, -13% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 113% 0, 100% 100%, -13% 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sig {
+    animation: none;
+  }
+}
+
+/* The name carries the size, so the line that used to be the headline sits
+   under it as a deck — still typeset, clearly subordinate. */
+.hero-tagline {
+  max-width: 30ch;
+  margin-top: var(--space-md);
+  color: var(--leaf);
+}
+
 .hero-lead {
   max-width: 60ch;
   color: var(--muted);
-  margin: var(--space-lg) 0 var(--space-xl);
+  margin: var(--space-md) 0 var(--space-xl);
 }
 
 .hero-actions {
@@ -391,18 +438,15 @@
   grid-column: span 3;
 }
 
+/* Portrait frames: every photo here came off a phone held upright, and cropping
+   them to landscape threw away the thing that made them worth showing. A wide
+   card keeps the same ratio, so it is simply a larger print of the same shape. */
 .frame {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   border: 1px solid var(--line);
   background: var(--chalk);
   overflow: hidden;
-}
-
-/* A 3-column card is ~1.5x as wide as a 2-column one, so the wider ratio
-   keeps both landing on the same height and the rows aligned. */
-.gallery figure.wide .frame {
-  aspect-ratio: 2 / 1;
 }
 
 .frame img {
@@ -443,9 +487,11 @@
 
 /* --------------------------------------------------------------- contact -- */
 
+/* Shares its column ratio with .reachout-grid below, so "Say hello." and the
+   form beneath it start on the same line rather than a few dozen pixels apart. */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.4fr;
   gap: var(--space-xl);
   align-items: start;
 }
@@ -489,6 +535,108 @@
 
 .link-row .arrow {
   color: var(--muted);
+}
+
+/* ------------------------------------------------------------- reach out -- */
+
+.reachout {
+  margin-top: var(--space-section);
+}
+
+.reachout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-xl);
+  align-items: start;
+  padding-top: var(--space-lg);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+/* Underlined inputs, not boxes — same reasoning as the hairline rules. */
+.field {
+  display: block;
+  margin-bottom: var(--space-lg);
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  transition: border-color var(--motion-quick) var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--ember);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+}
+
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 100px var(--paper) inset;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.form-error {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+  color: var(--danger);
+}
+
+.form-error a {
+  color: var(--ember);
+  text-decoration: underline;
+}
+
+.form-done {
+  padding: var(--space-lg) 0;
+}
+
+@media (max-width: 860px) {
+  .reachout-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* The signature signs the page off, the way it would sign a letter. */

@@ -9,6 +9,8 @@ Email: samarth.rajendra@usc.edu
 Phone: +1 (213) 868-0656
 LinkedIn: linkedin.com/in/samarth-rajendra (visible on resume)
 GitHub: github.com/samarthraj7 (visible on resume)
+Instagram: @samarth_raj7
+Note: the Contact section of this site has a form that emails Samarth directly. If someone wants to reach him, point them at it or at his email.
 
 === EDUCATION ===
 1. University of Southern California (USC) — MS in Computer Science (Artificial Intelligence)
@@ -236,6 +238,12 @@ Analysis of Algorithms and Design
 - Cricket recommender: 85% tactical accuracy
 - Agricultural LSTM: RMSE 0.12 on test set
 - ViT segmentation: 96% accuracy on Cityscapes
+
+=== AVAILABILITY (important for recruiters) ===
+- Open to a 6-month co-op internship starting Spring 2027
+- Open to full-time roles starting June 2027
+- Graduates from USC in May 2027
+- Authorised to work in the US; needs F1 CPT/OPT, not H1B
 
 === INTERESTS & BACKGROUND ===
 - AI/ML engineering with production focus

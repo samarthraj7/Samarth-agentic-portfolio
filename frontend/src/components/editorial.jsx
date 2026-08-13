@@ -121,29 +121,6 @@ export function Reveal({ children, delay = 0, as: Tag = 'div', className = '', s
 }
 
 /**
- * A headline whose words arrive one after another. Each word is its own inline
- * block so it can move independently, which means this wraps on word
- * boundaries and cannot hyphenate — short display lines only.
- */
-export function RevealWords({ text, size = 'display', tone = 'ink', delay = 0, stagger = 70, as }) {
-  const Tag = as || 'h1';
-  return (
-    <Tag className={`t-${size} tone-${tone}`} style={{ display: 'flex', flexWrap: 'wrap' }}>
-      {text.split(/\s+/).map((word, i) => (
-        <Reveal
-          key={`${word}-${i}`}
-          as="span"
-          delay={delay + i * stagger}
-          style={{ display: 'inline-block', marginRight: '0.28em' }}
-        >
-          {word}
-        </Reveal>
-      ))}
-    </Tag>
-  );
-}
-
-/**
  * The repeating band: `PREPARED BEATS CLEVER —`. Content is rendered twice and
  * translated by half, so the loop never shows an edge.
  */

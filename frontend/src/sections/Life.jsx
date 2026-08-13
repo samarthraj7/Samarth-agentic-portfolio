@@ -8,7 +8,7 @@ export default function Life() {
       <SectionHeader
         title="Away from the terminal"
         index="05"
-        by="Cricket, travel, the gym, and a farming background that started all of it"
+        by="Cricket, California, and a farming background that started all of it"
       />
 
       <Reveal>

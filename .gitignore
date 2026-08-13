@@ -7,3 +7,8 @@ backend/.env
 *.local
 .DS_Store
 .vercel
+
+# Originals behind the generated assets in frontend/public — kept on disk with
+# the scripts that process them, too large to be worth versioning.
+.photos-original/
+.brand-original/
