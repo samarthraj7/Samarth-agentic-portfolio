@@ -1,0 +1,517 @@
+/* Layout for the portfolio sections. Tokens live in theme.css. */
+
+/* ---------------------------------------------------------------- topbar -- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border-bottom: 1px solid var(--hair);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  height: 62px;
+}
+
+.topbar-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.topbar-nav a {
+  color: var(--muted);
+  transition: color var(--motion-quick) var(--ease-out);
+}
+
+.topbar-nav a:hover {
+  color: var(--ink);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 820px) {
+  .topbar-nav {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ hero -- */
+
+.hero {
+  padding: clamp(48px, 9vh, 96px) 0 var(--space-xl);
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-lg);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ember) 18%, transparent);
+}
+
+.hero-lead {
+  max-width: 60ch;
+  color: var(--muted);
+  margin: var(--space-lg) 0 var(--space-xl);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg) var(--space-xl);
+  margin-top: var(--space-xxl);
+  padding-top: var(--space-md);
+}
+
+/* ----------------------------------------------------------------- stats -- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.stat {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+}
+
+.stat-value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ember);
+}
+
+.stat-label {
+  color: var(--muted);
+  margin-top: 6px;
+  max-width: 20ch;
+}
+
+@media (max-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ----------------------------------------------------------------- about -- */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.about-copy p {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.about-copy p + p {
+  margin-top: var(--space-md);
+}
+
+/* Portrait sits in a plain frame — a rule, not a card. */
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  background: var(--chalk);
+  overflow: hidden;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92);
+}
+
+.portrait-caption {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* Shown until a real image is dropped in. */
+.photo-slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: var(--space-md);
+  color: var(--moss);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 9px,
+    var(--hair) 9px,
+    var(--hair) 10px
+  );
+}
+
+.education {
+  margin-top: var(--space-xl);
+}
+
+.edu-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--hair);
+}
+
+.edu-row:first-of-type {
+  border-top: 0;
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    max-width: 300px;
+  }
+}
+
+/* ------------------------------------------------------------------ work -- */
+
+.entry {
+  display: grid;
+  grid-template-columns: 60px 1fr 200px;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--hair);
+}
+
+.entry-body p {
+  color: var(--muted);
+  margin: 0 0 var(--space-md);
+  max-width: 62ch;
+}
+
+.entry-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-points li {
+  display: flex;
+  gap: 10px;
+  color: var(--muted);
+  padding: 4px 0;
+  max-width: 68ch;
+}
+
+/* Em-dash, not a round bullet. */
+.entry-points li::before {
+  content: '—';
+  color: var(--ember);
+  flex-shrink: 0;
+}
+
+.entry-aside {
+  text-align: right;
+}
+
+@media (max-width: 860px) {
+  .entry {
+    grid-template-columns: 40px 1fr;
+  }
+  .entry-aside {
+    grid-column: 2;
+    text-align: left;
+    order: -1;
+  }
+}
+
+/* -------------------------------------------------------------- projects -- */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 var(--space-xl);
+}
+
+.project {
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--hair);
+}
+
+.project-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.project-head .t-numeral {
+  color: var(--muted);
+}
+
+.project p {
+  color: var(--muted);
+  margin: 10px 0 var(--space-md);
+}
+
+.project-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.metric {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: var(--space-md);
+  color: var(--leaf);
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -------------------------------------------------------------- research -- */
+
+.pub {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--hair);
+}
+
+.pub-venue {
+  color: var(--ember);
+  margin-top: 8px;
+}
+
+.pub-authors {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.skills {
+  margin-top: var(--space-xl);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+}
+
+.skill-group {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+}
+
+.skill-list {
+  list-style: none;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  color: var(--muted);
+}
+
+.skill-list li {
+  padding: 3px 0;
+}
+
+/* ------------------------------------------------------------------ life -- */
+
+.life-intro {
+  color: var(--muted);
+  max-width: 62ch;
+  margin-bottom: var(--space-xl);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-md);
+}
+
+.gallery figure {
+  grid-column: span 2;
+  margin: 0;
+}
+
+.gallery figure.wide {
+  grid-column: span 3;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  background: var(--chalk);
+  overflow: hidden;
+}
+
+/* A 3-column card is ~1.5x as wide as a 2-column one, so the wider ratio
+   keeps both landing on the same height and the rows aligned. */
+.gallery figure.wide .frame {
+  aspect-ratio: 2 / 1;
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--motion-slow) var(--ease-out);
+}
+
+.gallery figure:hover .frame img {
+  transform: scale(1.03);
+}
+
+.gallery figcaption {
+  margin-top: 10px;
+}
+
+.gallery figcaption p {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+@media (max-width: 860px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery figure,
+  .gallery figure.wide {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------- contact -- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.now-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.now-list li {
+  display: flex;
+  gap: 12px;
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--hair);
+  color: var(--muted);
+}
+
+.now-list li .t-numeral {
+  color: var(--ember);
+}
+
+.link-rows {
+  margin-top: var(--space-md);
+}
+
+.link-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--hair);
+  color: var(--ink);
+  transition: color var(--motion-quick) var(--ease-out);
+}
+
+.link-row:hover {
+  color: var(--ember);
+}
+
+.link-row .arrow {
+  color: var(--muted);
+}
+
+/* The signature signs the page off, the way it would sign a letter. */
+.signoff {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-section);
+  opacity: 0.9;
+}
+
+.footer {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg) 0 var(--space-xxl);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
